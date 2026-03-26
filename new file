@@ -3,8 +3,7 @@ from pydantic import BaseModel
 
 app = FastAPI()
 
-# Этот токен должен знать и экшен, и этот сервер
-# (защита от того, чтобы левые люди не слали тебе "пятерки")
+
 SHARED_SECRET = "super-secret-pass"
 
 class GradeReport(BaseModel):
@@ -16,13 +15,9 @@ class GradeReport(BaseModel):
 async def receive_report(report: GradeReport, x_bridge_token: str = Header(None)):
     if x_bridge_token != SHARED_SECRET:
         raise HTTPException(status_code=403, detail="Wrong token")
-    
-    # Пока просто выводим в консоль. 
-    # Когда появится доступ к Moodle, логика пойдет СЮДА.
-    print(f"--- НОВЫЙ ОТЧЕТ ---")
+
     print(f"Студент: {report.email}")
     print(f"Задание: {report.assignment}")
     print(f"Оценка: {report.score}")
-    print(f"-------------------")
     
     return {"status": "received", "student": report.email}
