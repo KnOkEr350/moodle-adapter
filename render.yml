@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: moodle-adapter
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn send_to_moodle:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: MOODLE_BRIDGE_TOKEN
+        sync: false
